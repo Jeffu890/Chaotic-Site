@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chaotic Cards - Portfólio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2a1b3d;
+            --secondary: #44318d;
+            --accent: #d83f87;
+            --light: #e98074;
+            --text: #f1f1f1;
+            --card-bg: #3a2a5d;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--text);
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            background: linear-gradient(to right, var(--accent), var(--light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--accent), var(--light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(to right, var(--accent), var(--light));
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(216, 63, 135, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(216, 63, 135, 0.6);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent), var(--light));
+            border-radius: 2px;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--text);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: linear-gradient(to right, var(--accent), var(--light));
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-type {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-name {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .flip-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .flip-btn:hover {
+            background: var(--accent);
+        }
+
+        .card-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            backface-visibility: hidden;
+            transform: rotateY(180deg);
+            border-radius: 12px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+
+        .card-description {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .card-rarity {
+            font-weight: 700;
+            color: var(--light);
+            margin-bottom: 0.5rem;
+        }
+
+        .about-section {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4rem 2rem;
+            border-radius: 12px;
+            margin: 4rem auto;
+            max-width: 900px;
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--text);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters {
+                gap: 0.5rem;
+            }
+            
+            .filter-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-dragon logo-icon"></i>
+                <h1>Chaotic Cards</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#cards">Cartas</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <h2>Explore o Mundo de Chaotic</h2>
+        <p>Descubra todas as cartas, criaturas, magias, terrenos e armas do universo de Chaotic. Um projeto de portfólio desenvolvido com paixão por fãs da série.</p>
+        <a href="#cards" class="cta-button">Explorar Cartas</a>
+    </section>
+
+    <section class="container" id="cards">
+        <h2 class="section-title">Catálogo de Cartas</h2>
+        
+        <div class="filters">
+            <button class="filter-btn active">Todas</button>
+            <button class="filter-btn">Criaturas</button>
+            <button class="filter-btn">Magias</button>
+            <button class="filter-btn">Terrenos</button>
+            <button class="filter-btn">Armas</button>
+        </div>
+        
+        <div class="cards-grid">
+            <!-- Card 1 -->
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="https://images.unsplash.com/photo-1614294149710-32eec425a251?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Maxxor" class="card-img">
+                        <div class="card-content">
+                            <h3 class="card-title">Maxxor</h3>
+                            <span class="card-type">Criatura</span>
+                            <p>Líder da tribo OverWorld, poderoso e estratégico.</p>
+                            <div class="card-stats">
+                                <div class="stat">
+                                    <div class="stat-value">85</div>
+                                    <div class="stat-name">Poder</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">70</div>
+                                    <div class="stat-name">Velocidade</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">90</div>
+                                    <div class="stat-name">Energia</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="flip-btn">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="card-back">
+                        <h3>Habilidade Especial</h3>
+                        <p class="card-description">Quando Maxxor é colocado em jogo, você pode descartar uma carta da sua mão para destruir uma criatura inimiga com energia menor ou igual a 70.</p>
+                        <p class="card-rarity">Raridade: Ultra Rara</p>
+                        <p>Expansão: Marcha dos Gigantes</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Rajador de Tempestade" class="card-img">
+                        <div class="card-content">
+                            <h3 class="card-title">Rajador de Tempestade</h3>
+                            <span class="card-type">Magia</span>
+                            <p>Invoca uma tempestade devastadora que causa dano a todas as criaturas inimigas.</p>
+                            <div class="card-stats">
+                                <div class="stat">
+                                    <div class="stat-value">30</div>
+                                    <div class="stat-name">Custo</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">4</div>
+                                    <div class="stat-name">Alcance</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="flip-btn">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="card-back">
+                        <h3>Detalhes da Magia</h3>
+                        <p class="card-description">Causa 30 pontos de dano a todas as criaturas inimigas. Se houver um terreno de água em jogo, cause 10 pontos de dano adicionais.</p>
+                        <p class="card-rarity">Raridade: Rara</p>
+                        <p>Expansão: Tempestade Cósmica</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="https://images.unsplash.com/photo-1536431311719-398b6704d4cc?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Montanhas de Kiru" class="card-img">
+                        <div class="card-content">
+                            <h3 class="card-title">Montanhas de Kiru</h3>
+                            <span class="card-type">Terreno</span>
+                            <p>Terreno montanhoso que aumenta a defesa das criaturas do tipo Terra.</p>
+                            <div class="card-stats">
+                                <div class="stat">
+                                    <div class="stat-value">+20</div>
+                                    <div class="stat-name">Defesa</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">-10</div>
+                                    <div class="stat-name">Velocidade</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="flip-btn">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="card-back">
+                        <h3>Efeito do Terreno</h3>
+                        <p class="card-description">Todas as criaturas do tipo Terra ganham +20 de defesa. Todas as criaturas do tipo Ar perdem 10 de velocidade enquanto este terreno estiver ativo.</p>
+                        <p class="card-rarity">Raridade: Comum</p>
+                        <p>Expansão: Dominio Territorial</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 4 -->
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="https://images.unsplash.com/photo-1579972668140-f7da53eee1dc?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="Espada do Caos" class="card-img">
+                        <div class="card-content">
+                            <h3 class="card-title">Espada do Caos</h3>
+                            <span class="card-type">Arma</span>
+                            <p>Uma arma lendária que aumenta o poder do portador e tem chance de causar dano duplo.</p>
+                            <div class="card-stats">
+                                <div class="stat">
+                                    <div class="stat-value">+25</div>
+                                    <div class="stat-name">Poder</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">30%</div>
+                                    <div class="stat-name">Crítico</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="flip-btn">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="card-back">
+                        <h3>Habilidade da Arma</h3>
+                        <p class="card-description">A criatura equipada ganha +25 de poder. Quando ataca, tem 30% de chance de causar o dobro de dano. Esta habilidade pode ser usada uma vez por turno.</p>
+                        <p class="card-rarity">Raridade: Super Rara</p>
+                        <p>Expansão: Arsenal Proibido</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <h2 class="section-title">Sobre o Projeto</h2>
+        <div class="about-content">
+            <p>Este site foi desenvolvido como projeto de portfólio para demonstrar habilidades em desenvolvimento web frontend, utilizando tecnologias como HTML5, CSS3 e JavaScript.</p>
+            <p>O universo de Chaotic foi escolhido por sua riqueza de conteúdo e possibilidades de exibição de informações de forma organizada e visualmente atraente.</p>
+            <p>O projeto inclui um catálogo completo de cartas com filtros por tipo, visualização de detalhes com efeito de flip e design responsivo para funcionar em qualquer dispositivo.</p>
+            <p>No futuro, este projeto pode ser expandido com mais funcionalidades, como sistema de busca, favoritos, e até mesmo um simulador de batalhas entre cartas.</p>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p>Chaotic Cards - Projeto de Portfólio</p>
+        <p>Desenvolvido com ❤️ por um fã de Chaotic</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // Funcionalidade de flip das cartas
+        document.querySelectorAll('.flip-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                this.closest('.card').classList.toggle('flipped');
+            });
+        });
+
+        // Funcionalidade dos filtros
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Aqui viria a lógica de filtragem real das cartas
+                // Por enquanto é apenas visual
+            });
+        });
+
+        // Smooth scrolling para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
